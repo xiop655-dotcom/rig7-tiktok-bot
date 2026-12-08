@@ -29,7 +29,8 @@ def d(m):
         bot.reply_to(m, "Send TikTok link only"); return
     bot.reply_to(m, "Downloading...")
     try:
-        r=requests.get("https://www.tikwm.com/api/?url="+url, timeout=30).json()
+        final = requests.get(url, timeout=30, allow_redirects=True).url
+        r=requests.get("https://www.tikwm.com/api/?url="+final, timeout=30).json()
         v=r["data"]["play"]
         bot.send_video(m.chat.id, v)
     except:
