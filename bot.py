@@ -19,6 +19,8 @@ threading.Thread(target=keep_alive, daemon=True).start()
 
 TOKEN=os.environ.get("TOKEN")
 bot=telebot.TeleBot(TOKEN)
+HEADERS={"User-Agent":"Mozilla/5.0 (iPhone; CPU iPhone OS 16_6 like Mac OS X) AppleWebKit/605.1.15"}
+
 @bot.message_handler(commands=['start'])
 def s(m):
     bot.reply_to(m, "Send TikTok link")
@@ -29,10 +31,13 @@ def d(m):
         bot.reply_to(m, "Send TikTok link only"); return
     bot.reply_to(m, "Downloading...")
     try:
-        final = requests.get(url, timeout=30, allow_redirects=True).url
-        r=requests.get("https://www.tikwm.com/api/?url="+final, timeout=30).json()
-        v=r["data"]["play"]
+        final = requests.get(url, timeout=30, headers=HEADERS, allow_redirects=True).url
+        r=requests.get("https://www.tikwm.com/api/?url="+final, timeout=30, headers=HEADERS).json()
+        data=r.get("data",{})
+        v=data.get("play") or data.get("wmplay") or data.get("hdplay")
+        if not v:
+            raise Exception("no video")
         bot.send_video(m.chat.id, v)
-    except:
+    except Exception as e:
         bot.reply_to(m, "Try another link")
 bot.polling()
