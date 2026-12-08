@@ -1,4 +1,6 @@
 import os
+import telebot
+import requests
 import threading
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
