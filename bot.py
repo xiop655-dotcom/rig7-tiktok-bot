@@ -15,7 +15,8 @@ def keep_alive():
             pass
     HTTPServer(("0.0.0.0", port), H).serve_forever()
 
-threading.Thread(target=keep_alive, daemon=True).start()import telebot, requests, os
+threading.Thread(target=keep_alive, daemon=True).start()
+
 TOKEN=os.environ.get("TOKEN")
 bot=telebot.TeleBot(TOKEN)
 @bot.message_handler(commands=['start'])
